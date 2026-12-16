@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapture Finance · AI Collections Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/demo_maya.css?v=12">
+</head>
+<body>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- Executive Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-eyebrow">KAPTURE FINANCE · AI COLLECTIONS</div>
+          <h1 class="brand-title">Maya Voice Console</h1>
+        </div>
+      </div>
+
+      <div class="topbar-status">
+        <span class="capability-pill">EN · TA · HI · SMS</span>
+        <div class="status-pill pill-neutral" id="tunnelStatusBadge">
+          <span class="status-dot-static"></span>
+          <span>Connecting...</span>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Switch Theme" aria-label="Switch theme">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 4-Card KPI Strip -->
+    <section class="kpi-grid" aria-label="Key metrics">
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Outbound Sessions</span>
+          <span class="kpi-icon kpi-icon-blue">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="kpi-value" id="kpiTotalCalls">0</div>
+        <div class="kpi-sub">Total AI calls placed</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Committed Recoveries</span>
+          <span class="kpi-icon kpi-icon-green">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+        </div>
+        <div class="kpi-value text-emerald" id="kpiTotalPtps">0</div>
+        <div class="kpi-sub">Promises to pay recorded</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Overdue Principal</span>
+          <span class="kpi-icon kpi-icon-rose">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="kpi-value text-rose" id="kpiExposure">—</div>
+        <div class="kpi-sub">Selected account balance</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Session Timer</span>
+          <span class="kpi-icon kpi-icon-violet">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </span>
+        </div>
+        <div class="kpi-value font-mono" id="kpiCallTimer">00:00</div>
+        <div class="kpi-sub" id="kpiTimerSub">Idle</div>
+      </article>
+    </section>
+
+    <!-- Balanced 2-Column Executive Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Card: Borrower Profile -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Borrower Account</h2>
+            <p class="card-caption">Select or register a borrower for AI outreach</p>
+          </div>
+          <button type="button" class="sms-send-btn" id="toggleAddCustomerBtn">+ Add Borrower</button>
+        </div>
+
+        <form id="addCustomerForm" class="add-customer-form hidden">
+          <input type="text" id="newCustId" placeholder="ID (e.g. CUST01)" required class="select-input">
+          <input type="text" id="newCustName" placeholder="Full Name" required class="select-input">
+          <input type="text" id="newCustPhone" placeholder="Mobile (+91...)" required class="select-input">
+          <input type="text" id="newCustDob" placeholder="DOB (YYYY-MM-DD)" required class="select-input">
+          <input type="number" id="newCustAmount" placeholder="Overdue (₹)" step="0.01" required class="select-input">
+          <input type="text" id="newCustDue" placeholder="Due (YYYY-MM-DD)" required class="select-input">
+          <input type="text" id="newCustLoan" placeholder="Loan ID" required class="select-input full-span">
+          <button type="submit" class="btn-primary full-span">Save Borrower</button>
+        </form>
+
+        <div class="field-group">
+          <label for="customerSelect" class="field-label">Active Borrower</label>
+          <select id="customerSelect" class="select-input">
+            <option value="">No customers available</option>
+          </select>
+        </div>
+
+        <div class="dossier-card">
+          <div class="dossier-head">
+            <div class="avatar-badge" id="custAvatar">--</div>
+            <div class="dossier-identity">
+              <div class="dossier-name" id="custName">No customer selected</div>
+              <div class="dossier-loan" id="custLoan">—</div>
+            </div>
+            <span class="risk-tag" id="custRiskTag">—</span>
+          </div>
+
+          <div class="dossier-metrics">
+            <div class="dossier-cell">
+              <span class="cell-label">Overdue Amount</span>
+              <span class="cell-value text-rose" id="custAmount">—</span>
+            </div>
+            <div class="dossier-cell">
+              <span class="cell-label">Due Date</span>
+              <span class="cell-value" id="custDueDate">—</span>
+            </div>
+            <div class="dossier-cell">
+              <span class="cell-label">Mobile Number</span>
+              <span class="cell-value font-mono" id="custPhone">—</span>
+            </div>
+            <div class="dossier-cell">
+              <span class="cell-label">Date of Birth</span>
+              <span class="cell-value font-mono" id="custDob">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Card: AI Voice Agent Control -->
+      <section class="card agent-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Maya AI Voice Agent</h2>
+            <p class="card-caption">Autonomous multilingual outbound collection call</p>
+          </div>
+          <span class="mono-chip" id="activeCallSid">Ready</span>
+        </div>
+
+        <div class="agent-hero">
+          <div class="agent-orb">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+          </div>
+          <div class="voice-wave" id="voiceWave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="call-status" id="callStatusText">
+            <span class="status-indicator status-idle"></span>
+            <span>Ready</span>
+          </div>
+        </div>
+
+        <div class="dialer-actions">
+          <button id="startCallBtn" class="btn-primary" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>Initiate AI Call</span>
+          </button>
+          <button id="endCallBtn" class="btn-danger hidden" type="button" title="Disconnect active call">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"></path>
+              <line x1="22" y1="2" x2="2" y2="22"></line>
+            </svg>
+            <span>End Call</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/demo_maya.js?v=19"></script>
+</body>
+</html>
